@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran - LUMIERA SWEET</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #333;
+    }
+
+    header {
+      background: #FFF3E0;
+      color: rgb(218, 165, 32);
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #F9E8E6;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #DAA520;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #7B3F00;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #DAA520;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #DAA520;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .product-list {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .product-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 10px;
+    }
+
+    .product-item:last-child {
+      border-bottom: none;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-weight: bold;
+      color: #DAA520;
+    }
+
+    .product-price {
+      color: #7B3F00;
+      font-weight: bold;
+    }
+
+    .product-stock {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .quantity-input {
+      width: 80px;
+      padding: 8px;
+    }
+
+    .order-summary {
+      background: #fff3e0;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .summary-total {
+      font-size: 20px;
+      font-weight: bold;
+      color: #7B3F00;
+      border-top: 2px solid #DAA520;
+      padding-top: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #7B3F00;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #5a2c00;
+    }
+
+    .payment-methods {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .payment-method {
+      margin: 10px 0;
+    }
+
+    .payment-method input {
+      width: auto;
+      margin-right: 10px;
+    }
+
+    .qris-section {
+      background: #fff4da;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 2px dashed #DAA520;
+    }
+
+    .qris-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .qris-image {
+      width: 240px;
+      height: 240px;
+      border: 4px solid #7B3F00;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      object-fit: cover;
+      display: block;
+    }
+
+    .qris-info {
+      flex: 1;
+      min-width: 220px;
+      color: #5a2c00;
+    }
+
+    .qris-amount {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #7B3F00;
+      font-weight: bold;
+    }
+
+    .qris-note {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .contact-section {
+      background: #ff9ecb;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .contact-section a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact-section a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #ff9ecb;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Receipt Modal Styles */
+    .receipt-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .receipt-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 0;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .receipt-header {
+      background: linear-gradient(135deg, #7B3F00 0%, #DAA520 100%);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .receipt-header h2 {
+      margin: 0;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .receipt-header p {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .receipt-body {
+      padding: 25px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .receipt-section {
+      margin-bottom: 20px;
+    }
+
+    .receipt-section-title {
+      font-weight: bold;
+      color: #7B3F00;
+      border-bottom: 2px solid #DAA520;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .receipt-item-name {
+      flex: 1;
+    }
+
+    .receipt-item-qty {
+      width: 40px;
+      text-align: center;
+    }
+
+    .receipt-item-price {
+      width: 90px;
+      text-align: right;
+      font-weight: bold;
+    }
+
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: bold;
+      color: #7B3F00;
+      border-top: 2px solid #DAA520;
+      padding-top: 12px;
+      margin-top: 15px;
+    }
+
+    .receipt-info {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .receipt-info-label {
+      font-weight: bold;
+      color: #7B3F00;
+    }
+
+    .receipt-info-value {
+      text-align: right;
+      word-break: break-word;
+      flex: 1;
+      margin-left: 10px;
+    }
+
+    .receipt-divider {
+      height: 1px;
+      background: #ddd;
+      margin: 15px 0;
+    }
+
+    .receipt-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px dashed #ddd;
+    }
+
+    .receipt-footer p {
+      margin: 5px 0;
+    }
+
+    .receipt-buttons {
+      display: flex;
+      gap: 10px;
+      padding: 20px 25px;
+      border-top: 1px solid #eee;
+    }
+
+    .receipt-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .receipt-btn-print {
+      background: #7B3F00;
+      color: white;
+    }
+
+    .receipt-btn-print:hover {
+      background: #5a2c00;
+      transform: translateY(-2px);
+    }
+
+    .receipt-btn-close {
+      background: #DAA520;
+      color: #7B3F00;
+    }
+
+    .receipt-btn-close:hover {
+      background: #c99512;
+      transform: translateY(-2px);
+    }
+
+    .receipt-qr-section {
+      text-align: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px dashed #ddd;
+    }
+
+    .receipt-qr-section p {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .receipt-number {
+      text-align: center;
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    @media print {
+      .receipt-modal {
+        background-color: transparent;
+      }
+
+      .receipt-content {
+        margin: 0;
+        box-shadow: none;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .receipt-buttons {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>LUMIERA SWEET</h1>
+    <p>Pesan Dessert & Sweet Treats Favorit Anda</p>
+  </header>
+
+  <nav>
+    <a href="index.html#home">Home</a>
+    <a href="index.html#menu">Menu</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="pembayaran.html">Order</a>
+  </nav>
+
+  <div class="container">
+    <h2>Formulir Pemesanan</h2>
+
+    <div class="product-list">
+      <h3>Pilih Produk</h3>
+      <div id="productsContainer"></div>
+    </div>
+
+    <div class="order-summary">
+      <h3>Ringkasan Pesanan</h3>
+      <div id="orderSummary">
+        <div class="summary-row">
+          <span>Total Item: </span>
+          <span id="totalItems">0</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total Harga: </span>
+          <span id="totalPrice">Rp0</span>
+        </div>
+      </div>
+    </div>
+
+    <form id="orderForm">
+      <h3>Data Pemesan</h3>
+
+      <div class="form-group">
+        <label for="name">Nama Lengkap *</label>
+        <input type="text" id="name" name="name" required pattern="[A-Za-z\s]+"
+          title="Hanya huruf dan spasi yang diperbolehkan">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email (Opsional)</label>
+        <input type="email" id="email" name="email" placeholder="contoh@mail.com"
+          pattern="[a-zA-Z0-9._%+-]{6,30}@(gmail|yahoo|outlook|hotmail\.co|icloud|protonmail|zoho|mail)\.com"
+          title="Email dengan username 6-30 karakter dan domain (@gmail.com, @yahoo.com, @outlook.com, @hotmail.co, @icloud.com, @protonmail.com, @zoho.com, @mail.com)">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Nomor WhatsApp *</label>
+        <input type="tel" id="phone" name="phone" placeholder="628..." required minlength="11" maxlength="13"
+          pattern="\d{11,13}" title="Hanya angka, antara 11 sampai 13 digit">
+      </div>
+
+      <div class="form-group">
+        <label for="addressDetail">Detail Alamat *</label>
+        <textarea id="addressDetail" name="addressDetail" placeholder="Jl. Contoh No. 123, RT/RW 01/02"
+          required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="city">Kota/Kabupaten *</label>
+        <input type="text" id="city" name="city" placeholder="Contoh: Jakarta Timur" required>
+      </div>
+
+      <div class="form-group">
+        <label for="province">Provinsi *</label>
+        <input type="text" id="province" name="province" placeholder="Contoh: DKI Jakarta" required>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Catatan Tambahan (Opsional)</label>
+        <textarea id="notes" name="notes" placeholder="Misal: tanpa gula, dll"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Metode Pembayaran *</label>
+        <div class="payment-methods">
+          <div class="payment-method">
+            <input type="radio" id="whatsapp" name="paymentMethod" value="whatsapp" required>
+            <label for="whatsapp" style="display: inline; margin: 0;">WhatsApp (Transfer & Konfirmasi via
+              WhatsApp)</label>
+          </div>
+          <div class="payment-method">
+            <input type="radio" id="qris" name="paymentMethod" value="qris" required>
+            <label for="qris" style="display: inline; margin: 0;">QRIS (Scan barcode dan bayar nominal)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="qris-section" id="qrisSection" style="display: none;">
+        <h3>Pembayaran QRIS</h3>
+        <div class="qris-box">
+          <div class="qris-info">
+            <p>Scan barcode QRIS untuk melakukan pembayaran setelah proses pesanan.</p>
+            <div class="qris-amount">Nominal yang harus dibayar: <strong id="qrisAmount">Rp0</strong></div>
+            <p class="qris-note">Pastikan jumlah yang dibayar sesuai total pesanan.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Proses Pesanan</button>
+    </form>
+
+    <div class="contact-section">
+      <h3>Hubungi Kami untuk Konfirmasi</h3>
+      <p><a href="https://wa.me/628990749780" target="_blank">📱 WhatsApp: 0899-0749-780</a></p>
+      <p><a href="https://www.instagram.com/lumiera.sweet/" target="_blank">📸 Instagram: @lumiera.sweet</a></p>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="receipt-modal">
+    <div class="receipt-content">
+      <div class="receipt-header">
+        <h2>🧁 LUMIERA SWEET</h2>
+        <p>Struk Pemesanan</p>
+      </div>
+
+      <div class="receipt-body">
+        <div class="receipt-number" id="receiptNumber"></div>
+
+        <!-- Order Items -->
+        <div class="receipt-section">
+          <div class="receipt-section-title">📦 Detail Pesanan</div>
+          <div id="receiptItems"></div>
+          <div class="receipt-total">
+            <span>Total:</span>
+            <span id="receiptTotalPrice">Rp0</span>
+          </div>
+        </div>
+
+        <!-- Customer Info -->
+        <div class="receipt-divider"></div>
+        <div class="receipt-section">
+          <div class="receipt-section-title">👤 Data Pemesan</div>
+          <div class="receipt-info">
+            <span class="receipt-info-label">Nama:</span>
+            <span class="receipt-info-value" id="receiptName"></span>
+          </div>
+          <div class="receipt-info">
+            <span class="receipt-info-label">Email:</span>
+            <span class="receipt-info-value" id="receiptEmail"></span>
+          </div>
+          <div class="receipt-info">
+            <span class="receipt-info-label">WhatsApp:</span>
+            <span class="receipt-info-value" id="receiptPhone"></span>
+          </div>
+          <div class="receipt-info">
+            <span class="receipt-info-label">Alamat:</span>
+          </div>
+          <div class="receipt-info" style="justify-content: flex-start;">
+            <span class="receipt-info-value" id="receiptAddress" style="margin-left: 0;"></span>
+          </div>
+          <div class="receipt-info" id="receiptNotesDiv" style="display: none;">
+            <span class="receipt-info-label">Catatan:</span>
+            <span class="receipt-info-value" id="receiptNotes"></span>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="receipt-divider"></div>
+        <div class="receipt-section">
+          <div class="receipt-section-title">💳 Metode Pembayaran</div>
+          <div class="receipt-info">
+            <span id="receiptPaymentMethod"></span>
+          </div>
+        </div>
+
+        <!-- QRIS Section -->
+        <div class="receipt-qr-section" id="receiptQrSection" style="display: none;">
+          <div class="receipt-section-title">📱 QRIS Pembayaran</div>
+          <p>Scan barcode QRIS di bawah untuk melakukan pembayaran.</p>
+          <img src="WhatsApp Interactive 2026-04-15 at 13.32.46.jpeg" alt="QRIS Lumiera Sweet" class="qris-image"
+            style="width: 200px; height: 200px; display: block; margin: 10px auto;" />
+          <p style="text-align: center; font-size: 12px; color: #666;">Pastikan nominal sesuai total pesanan.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="receipt-footer">
+          <p>Terima kasih telah berbelanja!</p>
+          <p>Pesanan akan diproses setelah pembayaran dikonfirmasi.</p>
+          <p style="margin-top: 10px; font-size: 11px;">Hubungi kami untuk konfirmasi pembayaran</p>
+        </div>
+      </div>
+
+      <div class="receipt-buttons">
+        <button class="receipt-btn receipt-btn-print" onclick="printReceipt()">🖨️ Cetak Struk</button>
+        <button class="receipt-btn receipt-btn-close" onclick="closeReceipt()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Lumiera Sweet. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Daftar produk dari index.html
+    const products = [
+      { name: "Matcha Tiramisu", price: 35000, stock: 12 },
+      { name: "Strawberry Cake", price: 20000, stock: 10 },
+      { name: "Chocolate Lava Cake", price: 45000, stock: 8 },
+      { name: "Curos Chocolate", price: 25000, stock: 15 },
+      { name: "Oreo Cheese Cake", price: 25000, stock: 12 },
+      { name: "Cookie Boom Es Krim Vanilla", price: 25000, stock: 14 },
+      { name: "Donat Bomboloni", price: 25000, stock: 16 },
+      { name: "Caramel Custard Pudding", price: 25000, stock: 14 },
+      { name: "Soufflé Pancake", price: 25000, stock: 10 },
+      { name: "Cromboloni Croissant", price: 25000, stock: 12 },
+      { name: "Iced Caramel Latte", price: 25000, stock: 18 },
+      { name: "Strawberry Jasmine Iced Tea", price: 25000, stock: 18 },
+      { name: "Hot Chocolate", price: 25000, stock: 18 },
+      { name: "Iced Matcha Latte", price: 25000, stock: 18 },
+      { name: "Strawberry Yakult", price: 25000, stock: 18 }
+    ];
+
+    const INITIAL_STOCKS = products.map(product => product.stock);
+    const STOCK_STORAGE_KEY = 'lumieraProductStocks';
+
+    function loadStockFromStorage() {
+      const storedStocks = localStorage.getItem(STOCK_STORAGE_KEY);
+      if (!storedStocks) return;
+      try {
+        const parsedStocks = JSON.parse(storedStocks);
+        if (Array.isArray(parsedStocks)) {
+          products.forEach((product, index) => {
+            if (typeof parsedStocks[index] === 'number') {
+              product.stock = parsedStocks[index];
+            }
+          });
+        }
+      } catch (error) {
+        console.warn('Gagal memuat stok dari penyimpanan:', error);
+      }
+    }
+
+    function saveStockToStorage() {
+      const stocks = products.map(product => product.stock);
+      localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stocks));
+    }
+
+    function decrementStock(items) {
+      items.forEach(item => {
+        const product = products.find(p => p.name === item.name);
+        if (product) {
+          product.stock = Math.max(0, product.stock - item.qty);
+        }
+      });
+      saveStockToStorage();
+    }
+
+    // Render produk
+    function renderProducts() {
+      const container = document.getElementById('productsContainer');
+      container.innerHTML = '';
+
+      products.forEach((product, index) => {
+        const div = document.createElement('div');
+        div.className = 'product-item';
+        div.innerHTML = `
+        <div class="product-info">
+          <div class="product-name">${product.name}</div>
+          <div class="product-price">Rp${product.price.toLocaleString('id-ID')}</div>
+          <div class="product-stock">Stok tersedia: ${product.stock}</div>
+        </div>
+        <input type="number" class="quantity-input" id="qty-${index}" min="0" max="${product.stock}" value="0" 
+               ${product.stock === 0 ? 'disabled' : ''}
+               onchange="updateSummary(event)">
+      `;
+        container.appendChild(div);
+      });
+    }
+
+    // Update ringkasan pesanan
+    function updateSummary(event) {
+      let totalItems = 0;
+      let totalPrice = 0;
+
+      products.forEach((product, index) => {
+        const qtyInput = document.getElementById(`qty-${index}`);
+        if (!qtyInput) return;
+        let qty = parseInt(qtyInput.value) || 0;
+        if (qty > product.stock) {
+          qty = product.stock;
+          qtyInput.value = qty;
+          if (product.stock === 0) {
+            alert(`Stok untuk ${product.name} sudah habis. Silakan pilih produk lain.`);
+          } else {
+            alert(`Stok untuk ${product.name} hanya tersedia ${product.stock} item. Jumlah telah disesuaikan.`);
+          }
+        }
+        totalItems += qty;
+        totalPrice += product.price * qty;
+      });
+
+      if (totalItems > 20 && event && event.target) {
+        const currentQty = parseInt(event.target.value) || 0;
+        const allowedQty = Math.max(0, currentQty - (totalItems - 20));
+        event.target.value = allowedQty;
+        alert('Total order tidak boleh lebih dari 20 item. Jumlah telah disesuaikan.');
+        totalItems = 0;
+        totalPrice = 0;
+        products.forEach((product, index) => {
+          const qty = parseInt(document.getElementById(`qty-${index}`).value) || 0;
+          totalItems += qty;
+          totalPrice += product.price * qty;
+        });
+      }
+
+      document.getElementById('totalItems').textContent = totalItems;
+      document.getElementById('totalPrice').textContent = `Rp${totalPrice.toLocaleString('id-ID')}`;
+      if (typeof toggleQrisSection === 'function') {
+        toggleQrisSection();
+      }
+    }
+
+    const phoneInput = document.getElementById('phone');
+
+    phoneInput.addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '');
+      if (this.value.length > 13) {
+        this.value = this.value.slice(0, 13);
+      }
+    });
+
+    const nameInput = document.getElementById('name');
+
+    nameInput.addEventListener('input', function () {
+      this.value = this.value.replace(/[^A-Za-z\s]/g, '');
+    });
+
+    // Handle submit form
+    document.getElementById('orderForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const addressDetail = document.getElementById('addressDetail').value;
+      const city = document.getElementById('city').value;
+      const province = document.getElementById('province').value;
+      const address = `${addressDetail}, ${city}, ${province}`;
+      const notes = document.getElementById('notes').value;
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+      let totalItems = 0;
+      let totalPrice = 0;
+      let orderDetails = "📋 DETAIL PESANAN:\n\n";
+      let orderItemsArray = [];
+
+      products.forEach((product, index) => {
+        const qty = parseInt(document.getElementById(`qty-${index}`).value) || 0;
+        if (qty > 0) {
+          totalItems += qty;
+          totalPrice += product.price * qty;
+          orderDetails += `${product.name} x${qty} = Rp${(product.price * qty).toLocaleString('id-ID')}\n`;
+          orderItemsArray.push({
+            name: product.name,
+            qty: qty,
+            price: product.price
+          });
+        }
+      });
+
+      if (totalItems === 0) {
+        alert('Pilih minimal 1 produk!');
+        return;
+      }
+
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (phoneDigits.length < 11 || phoneDigits.length > 13) {
+        alert('Nomor WhatsApp harus terdiri dari 11 sampai 13 angka.');
+        return;
+      }
+      if (!/^\d{11,13}$/.test(phoneDigits)) {
+        alert('Nomor WhatsApp hanya boleh berisi angka.');
+        return;
+      }
+
+      if (!/^[A-Za-z\s]+$/.test(name.trim())) {
+        alert('Nama Lengkap hanya boleh berisi huruf dan spasi.');
+        return;
+      }
+
+      if (email.trim() && !/^[a-zA-Z0-9._%+-]{6,30}@(gmail|yahoo|outlook|hotmail\.co|icloud|protonmail|zoho|mail)\.com$/.test(email)) {
+        alert('Email harus memiliki username 6-30 karakter dan menggunakan salah satu domain berikut: @gmail.com, @yahoo.com, @outlook.com, @hotmail.co, @icloud.com, @protonmail.com, @zoho.com, @mail.com.');
+        return;
+      }
+
+      // Validasi geografis sederhana
+      const cityLower = city.toLowerCase();
+      const provinceLower = province.toLowerCase();
+      if (cityLower.includes('pondok kopi') && provinceLower.includes('kalimantan')) {
+        alert('Ketidakcocokan alamat: Pondok Kopi berada di Jakarta Timur, bukan Kalimantan. Silakan periksa kembali.');
+        return;
+      }
+      // Tambahkan validasi lain jika diperlukan
+
+      if (totalItems > 20) {
+        alert('Total order tidak boleh lebih dari 20 item. Kurangi jumlah produk.');
+        return;
+      }
+
+      const outOfStockItem = orderItemsArray.find(item => {
+        const product = products.find(p => p.name === item.name);
+        return product && item.qty > product.stock;
+      });
+      if (outOfStockItem) {
+        alert(`Maaf, stok ${outOfStockItem.name} tidak mencukupi. Silakan periksa kembali jumlah pesanan.`);
+        return;
+      }
+
+      decrementStock(orderItemsArray);
+      renderProducts();
+      document.getElementById('orderForm').reset();
+      updateSummary();
+
+      // Display receipt
+      displayReceipt(orderItemsArray, totalPrice, name, email, phoneDigits, address, notes, paymentMethod);
+
+      orderDetails += `\n💰 Total: Rp${totalPrice.toLocaleString('id-ID')}\n`;
+      orderDetails += `\n👤 Nama: ${name}\n`;
+      orderDetails += `\n✉️ Email: ${email || 'Tidak diisi'}\n`;
+      orderDetails += `\n📱 WhatsApp: ${phone}\n`;
+      orderDetails += `📍 Alamat: ${address}\n`;
+      if (notes) {
+        orderDetails += `📝 Catatan: ${notes}\n`;
+      }
+
+      // Next step: Send to payment method after receipt verification
+      setTimeout(() => {
+        if (paymentMethod === 'whatsapp') {
+          const waUrl = `https://wa.me/6287729944439?text=${encodeURIComponent(orderDetails)}`;
+          window.open(waUrl, '_blank');
+        } else if (paymentMethod === 'qris') {
+          alert('Scan QRIS pada halaman untuk membayar. Pastikan nominal pembayaran sesuai total pesanan.\n\n' + orderDetails);
+          document.getElementById('qrisSection').scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 1000);
+    });
+
+    function displayReceipt(items, totalPrice, name, email, phone, address, notes, method) {
+      // Generate receipt number
+      const receiptNumber = 'RCP-' + Date.now();
+      document.getElementById('receiptNumber').textContent = 'No. Struk: ' + receiptNumber;
+
+      // Display items
+      const itemsHtml = items.map(item => `
+      <div class="receipt-item">
+        <span class="receipt-item-name">${item.name}</span>
+        <span class="receipt-item-qty">x${item.qty}</span>
+        <span class="receipt-item-price">Rp${(item.price * item.qty).toLocaleString('id-ID')}</span>
+      </div>
+    `).join('');
+      document.getElementById('receiptItems').innerHTML = itemsHtml;
+
+      // Display total
+      document.getElementById('receiptTotalPrice').textContent = `Rp${totalPrice.toLocaleString('id-ID')}`;
+
+      // Display customer info
+      document.getElementById('receiptName').textContent = name;
+      document.getElementById('receiptEmail').textContent = email || 'Tidak diisi';
+      document.getElementById('receiptPhone').textContent = phone;
+      document.getElementById('receiptAddress').textContent = address;
+
+      // Display notes if any
+      const notesDiv = document.getElementById('receiptNotesDiv');
+      if (notes) {
+        notesDiv.style.display = 'flex';
+        document.getElementById('receiptNotes').textContent = notes;
+      } else {
+        notesDiv.style.display = 'none';
+      }
+
+      // Display payment method
+      const methodText = {
+        'whatsapp': '📱 WhatsApp (Transfer & Konfirmasi via WhatsApp)',
+        'qris': '📲 QRIS (Scan barcode)'
+      };
+      document.getElementById('receiptPaymentMethod').textContent = methodText[method];
+
+      // Show QR section if QRIS
+      const qrSection = document.getElementById('receiptQrSection');
+      if (method === 'qris') {
+        qrSection.style.display = 'block';
+      } else {
+        qrSection.style.display = 'none';
+      }
+
+      // Show modal
+      document.getElementById('receiptModal').style.display = 'block';
+    }
+
+    function printReceipt() {
+      window.print();
+    }
+
+    function closeReceipt() {
+      document.getElementById('receiptModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function (event) {
+      const modal = document.getElementById('receiptModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    function toggleQrisSection() {
+      const qrisSection = document.getElementById('qrisSection');
+      const qrisAmount = document.getElementById('qrisAmount');
+      const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked');
+      const totalPriceText = document.getElementById('totalPrice').textContent;
+
+      qrisAmount.textContent = totalPriceText;
+      qrisSection.style.display = selectedMethod && selectedMethod.value === 'qris' ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('input[name="paymentMethod"]').forEach((input) => {
+      input.addEventListener('change', toggleQrisSection);
+    });
+
+    // Render produk saat halaman load
+    loadStockFromStorage();
+    renderProducts();
+    updateSummary();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=0.5" />
+    <title>LUMIERA SWEET</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Times New Roman", Times, serif, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #daa520;
+      }
+      header {
+        background: #fff3e0;
+        color: rgb(218, 165, 32);
+        padding: 20px;
+        text-align: center;
+      }
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        background: #f9e8e6;
+        padding: 10px;
+      }
+      nav a {
+        text-decoration: none;
+        color: #daa520;
+        font-weight: bold;
+        font-size: 18px;
+      }
+      .hero {
+        text-align: center;
+        background: linear-gradient(135deg, #fff3e0);
+        background-size: cover;
+        background-position: center;
+      }
+      .hero img {
+        width: 200px;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+        background-color: #a58652;
+        padding: 15px;
+        border-radius: 70%;
+        transform: scale(1);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .hero img:hover {
+        transform: scale(1.12) rotate(-2deg);
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.2);
+      }
+      .hero h1 {
+        font-size: 48px;
+        margin: 0;
+      }
+      .hero p {
+        font-size: 18px;
+        margin-top: 10px;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: #7b3f00;
+        color: white;
+        border-radius: 30px;
+        text-decoration: none;
+      }
+      .menu {
+        padding: 60px;
+        text-align: center;
+        color: hsl(25, 35%, 25%);
+        text-shadow: 1px 1px 2px #ffffff;
+        background-color: #faf3e0;
+        background-size: cover;
+        background-position: center;
+        font-size: 18px;
+      }
+      .menu h2 {
+        margin-bottom: 30px;
+      }
+      .menu-title {
+        font-size: 36px;
+        color: #daa520;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+      .card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 10px;
+        box-shadow: 0 4px 10px #faf3e0;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: flex;
+        width: 260px;
+        height: 300px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+      .card img {
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+      }
+      .card img:hover {
+        transform: scale(1.05);
+      }
+      .card h3 {
+        font-size: 15px;
+        color: #daa520;
+        margin: 10px 0;
+        font-weight: bold;
+      }
+      .card p {
+        font-size: 16px;
+        color: #7b3f00;
+        font-weight: bold;
+        margin: 5px 0;
+      }
+      .footer {
+        background: #a58652;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        text-shadow: 1px 1px 2px #daa520;
+      }
+      .WhatsApp,
+      .Instagram {
+        color: maroon;
+        text-decoration: none;
+      }
+
+      .tentanglumeira {
+        padding: 60px;
+        text-align: center;
+        color: #daa520;
+        text-shadow: 1px 1px 2px #ffffff;
+      }
+      .review-section {
+        padding: 60px 20px;
+        background: #fff7e6;
+        color: #5a2c00;
+        text-align: center;
+      }
+      .review-section h2 {
+        margin-bottom: 20px;
+        color: #daa520;
+        font-size: 36px;
+      }
+      .review-form {
+        max-width: 600px;
+        margin: 0 auto 30px;
+        text-align: left;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+      .review-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #7b3f00;
+      }
+      .review-form input,
+      .review-form textarea,
+      .review-form select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #daa520;
+        border-radius: 10px;
+        margin-bottom: 16px;
+        font-size: 16px;
+      }
+      .review-form textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .review-form button {
+        width: 100%;
+        background: #7b3f00;
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.25s ease;
+      }
+      .review-form button:hover {
+        background: #5a2c00;
+      }
+      .review-list {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+        text-align: left;
+      }
+      .review-card {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        border-left: 6px solid #daa520;
+      }
+      .review-card h3 {
+        margin: 0 0 8px;
+        color: #7b3f00;
+      }
+      .review-card .rating {
+        color: #daa520;
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+      .review-card p {
+        margin: 0;
+        line-height: 1.6;
+      }
+      .review-card .review-author {
+        margin-top: 14px;
+        font-size: 14px;
+        color: #8b5c00;
+      }
+      .review-card .delete-btn {
+        margin-top: 12px;
+        padding: 8px 16px;
+        background: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: background 0.25s ease;
+      }
+      .review-card .delete-btn:hover {
+        background: #c0392b;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>LUMIERA SWEET</h1>
+      <p>Delicious Dessert & Sweet Treats</p>
+    </header>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#review">Review</a>
+      <a href="#contact">Contact</a>
+      <a href="pembayaran.html">Order</a>
+      <a href="user.html">Login</a>
+    </nav>
+
+    <section class="hero" id="home">
+      <img
+        src="WhatsApp Image 2026-04-01 at 08.02.38.jpeg"
+        alt="Logo Lumiera Sweet"
+      />
+    </section>
+
+    <section class="menu" id="menu">
+      <h2 class="menu-title">Menu Dessert</h2>
+      <div class="grid">
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-03-11 at 08.44.06.jpeg"
+            alt="Matcha Tiramisu"
+          />
+          <h3>Matcha Tiramisu</h3>
+          <p>Rp35.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-03-11 at 08.44.09.jpeg"
+            alt="Strawberry Cake"
+          />
+          <h3>Strawberry Cake</h3>
+          <p>Rp20.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-03-11 at 08.44.10 (1).jpeg"
+            alt="Chocolate Lava Cake"
+          />
+          <h3>Chocolate Lava Cake</h3>
+          <p>Rp45.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.04.51.jpeg"
+            alt="Curos Chocolate"
+          />
+          <h3>Curos Chocolate</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.43.23.jpeg"
+            alt="Oreo Cheese Cake"
+          />
+          <h3>Oreo Cheese Cake</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.15.24.jpeg"
+            alt="Cookie Boom Es Krim Vanilla"
+          />
+          <h3>Cookie Boom Es Krim Vanilla</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.44.02.jpeg"
+            alt="Donat Bomboloni"
+          />
+          <h3>Donat Bomboloni</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.47.36.jpeg"
+            alt="Caramel Custard Pudding"
+          />
+          <h3>Caramel Custard Pudding</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.49.42.jpeg"
+            alt="Soufflé Pancake"
+          />
+          <h3>Soufflé Pancake</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.55.13.jpeg"
+            alt="Cromboloni Croissant"
+          />
+          <h3>Cromboloni Croissant</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.13.24.jpeg"
+            alt="Iced Caramel Latte"
+          />
+          <h3>Iced Caramel Latte</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.14.38.jpeg"
+            alt="Strawberry Jasmine Iced Tea"
+          />
+          <h3>Strawberry Jasmine Iced Tea</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.15.26.jpeg"
+            alt="Hot Chocolate"
+          />
+          <h3>Hot Chocolate</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.27.53.jpeg"
+            alt="Iced Matcha Latte"
+          />
+          <h3>Iced Matcha Latte</h3>
+          <p>Rp25.000</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="WhatsApp Image 2026-04-01 at 08.53.33.jpeg"
+            alt="Strawberry Yakult"
+          />
+          <h3>Strawberry Yakult</h3>
+          <p>Rp25.000</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="review-section" id="review">
+      <h2>Review & Masukan Produk</h2>
+      <div class="review-form">
+        <form id="reviewForm">
+          <label for="reviewName">Nama</label>
+          <input
+            type="text"
+            id="reviewName"
+            name="reviewName"
+            placeholder="Nama Anda"
+            required
+            pattern="[A-Za-z\s]+"
+            title="Masukkan hanya huruf dan spasi."
+          />
+
+          <label for="reviewProduct">Produk</label>
+          <select id="reviewProduct" name="reviewProduct" required>
+            <option value="Matcha Tiramisu">Matcha Tiramisu</option>
+            <option value="Strawberry Cake">Strawberry Cake</option>
+            <option value="Chocolate Lava Cake">Chocolate Lava Cake</option>
+            <option value="Curos Chocolate">Curos Chocolate</option>
+            <option value="Oreo Cheese Cake">Oreo Cheese Cake</option>
+            <option value="Cookie Boom Es Krim Vanilla">
+              Cookie Boom Es Krim Vanilla
+            </option>
+            <option value="Donat Bomboloni">Donat Bomboloni</option>
+            <option value="Caramel Custard Pudding">
+              Caramel Custard Pudding
+            </option>
+            <option value="Soufflé Pancake">Soufflé Pancake</option>
+            <option value="Cromboloni Croissant">Cromboloni Croissant</option>
+            <option value="Iced Caramel Latte">Iced Caramel Latte</option>
+            <option value="Strawberry Jasmine Iced Tea">
+              Strawberry Jasmine Iced Tea
+            </option>
+            <option value="Hot Chocolate">Hot Chocolate</option>
+            <option value="Iced Matcha Latte">Iced Matcha Latte</option>
+            <option value="Strawberry Yakult">Strawberry Yakult</option>
+          </select>
+
+          <label for="reviewRating">Rating</label>
+          <select id="reviewRating" name="reviewRating" required>
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★☆</option>
+            <option value="3">★★★☆☆</option>
+            <option value="2">★★☆☆☆</option>
+            <option value="1">★☆☆☆☆</option>
+          </select>
+
+          <label for="reviewMessage">Masukan / Komentar</label>
+          <textarea
+            id="reviewMessage"
+            name="reviewMessage"
+            placeholder="Tulis review produk..."
+            required
+          ></textarea>
+
+          <button type="submit">Kirim Review</button>
+        </form>
+      </div>
+
+      <div class="review-list" id="reviewList">
+        <!-- Review cards akan muncul di sini -->
+      </div>
+    </section>
+
+    <section class="tentanglumeira" id="about">
+      <h2>Tentang Lumiera Sweet</h2>
+      <p>
+        🌙Lumiera Sweet hadir untuk menghadirkan momen manis dalam setiap
+        tegukan dan gigitan. Kami percaya bahwa hal sederhana seperti dessert
+        dan minuman bisa jadi kebahagiaan kecil di tengah hari yang sibuk.
+        Dengan perpaduan rasa yang lembut, tampilan yang estetik, dan sentuhan
+        elegan di setiap menu, Lumiera Sweet dibuat untuk kamu yang ingin
+        menikmati sesuatu yang manis, simpel, tapi tetap berkesan. Setiap produk
+        kami dibuat dengan penuh perhatian, menghadirkan rasa yang nyaman,
+        hangat, dan sedikit sentuhan "luxury dessert vibes".
+      </p>
+    </section>
+
+    <footer class="footer" id="contact">
+      <p>
+        Contact Us:
+        <a href="https://wa.me/628990749780" class="WhatsApp">WhatsApp</a> |
+        <a href="https://www.instagram.com/lumiera.sweet/" class="Instagram"
+          >Instagram</a
+        >
+      </p>
+      <p>&copy; 2026 Lumiera Sweet. All rights reserved.</p>
+    </footer>
+
+    <script>
+      const reviewForm = document.getElementById("reviewForm");
+      const reviewList = document.getElementById("reviewList");
+      const reviewStorageKey = "lumieraReviews";
+
+      function getStoredReviews() {
+        const stored = localStorage.getItem(reviewStorageKey);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function saveReviews(reviews) {
+        localStorage.setItem(reviewStorageKey, JSON.stringify(reviews));
+      }
+
+      function createReviewCard(review, index) {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        card.innerHTML = `
+      <h3>${review.product}</h3>
+      <div class="rating">${"\u2605".repeat(review.rating)}${"\u2606".repeat(5 - review.rating)}</div>
+      <p>${review.message}</p>
+      <div class="review-author">— ${review.name}</div>
+      <button class="delete-btn" onclick="deleteReview(${index})">Hapus Review</button>
+    `;
+        return card;
+      }
+
+      function deleteReview(index) {
+        if (confirm("Yakin ingin menghapus review ini?")) {
+          const reviews = getStoredReviews();
+          reviews.splice(index, 1);
+          saveReviews(reviews);
+          renderReviews();
+        }
+      }
+
+      function renderReviews() {
+        reviewList.innerHTML = "";
+        const reviews = getStoredReviews();
+        if (reviews.length === 0) {
+          reviewList.innerHTML =
+            "<p>Belum ada review. Jadilah yang pertama memberikan masukan!</p>";
+          return;
+        }
+        const reversedReviews = reviews.slice().reverse();
+        reversedReviews.forEach((review, reversedIndex) => {
+          const actualIndex = reviews.length - 1 - reversedIndex;
+          reviewList.appendChild(createReviewCard(review, actualIndex));
+        });
+      }
+
+      const reviewNameInput = document.getElementById("reviewName");
+
+      reviewNameInput.addEventListener("input", function () {
+        this.value = this.value.replace(/[0-9]/g, "");
+      });
+
+      reviewForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const reviewData = {
+          name: reviewNameInput.value.trim(),
+          product: document.getElementById("reviewProduct").value,
+          rating: parseInt(document.getElementById("reviewRating").value, 10),
+          message: document.getElementById("reviewMessage").value.trim(),
+          date: new Date().toISOString(),
+        };
+
+        if (!reviewData.name || !reviewData.message) {
+          alert("Silakan lengkapi nama dan komentar review.");
+          return;
+        }
+
+        if (!/^[A-Za-z\s]+$/.test(reviewData.name)) {
+          alert("Nama hanya boleh berisi huruf dan spasi.");
+          return;
+        }
+
+        const reviews = getStoredReviews();
+        reviews.push(reviewData);
+        saveReviews(reviews);
+        renderReviews();
+
+        reviewForm.reset();
+        reviewForm.querySelector("#reviewProduct").value = "Matcha Tiramisu";
+        reviewForm.querySelector("#reviewRating").value = "5";
+        alert("Terima kasih atas review Anda!");
+      });
+
+      renderReviews();
+    </script>
+  </body>
+</html>

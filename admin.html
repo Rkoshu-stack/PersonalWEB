@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - LUMIERA SWEET</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Times New Roman', Times, serif, Helvetica, sans-serif;
+      background: #fff8f0;
+      color: #333;
+    }
+    header {
+      background: #FFF3E0;
+      padding: 20px;
+      text-align: center;
+      color: #7B3F00;
+    }
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .panel {
+      padding: 30px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #DAA520;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #7B3F00;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #DAA520;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px;
+      background: #7B3F00;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #5a2c00;
+    }
+    .admin-panel {
+      display: none;
+    }
+    .stock-list {
+      margin-top: 20px;
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+    }
+    .stock-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed #eee;
+    }
+    .stock-item:last-child {
+      border-bottom: none;
+    }
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+    }
+    .link-row a {
+      color: #7B3F00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn-logout {
+      background: #DAA520;
+      color: #7B3F00;
+    }
+    .note {
+      font-size: 13px;
+      color: #d60101;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Lumiera Sweet</h1>
+    <p>Halaman Login dan Kontrol Stok</p>
+  </header>
+
+  <div class="container">
+    <div class="panel" id="loginPanel">
+      <h2>Login Admin</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button class="btn" type="submit">Masuk</button>
+      </form>
+      <p class="note">Catatan: Halaman sederhana ini menggunakan login di sisi klien saja. Jangan gunakan untuk data rahasia sensitif.</p>
+    </div>
+
+    <div class="panel admin-panel" id="adminPanel">
+      <h2>Panel Admin</h2>
+      <button class="btn" id="resetStocksButton">Isi Ulang Stok Produk</button>
+      <button class="btn btn-logout" id="logoutButton" style="margin-top: 12px;">Logout</button>
+
+      <div class="stock-list" id="stockList">
+        <h3>Stok Produk Sekarang</h3>
+      </div>
+      <div class="note">Username: <strong>admin</strong>, Password: <strong>admin123</strong></div>
+      <div class="link-row">
+        <a href="pembayaran.html">Kembali ke Pemesanan</a>
+        <a href="index.html">Ke Halaman Utama</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_USERNAME = 'admin';
+    const ADMIN_PASSWORD = 'admin123';
+
+    const products = [
+      { name: 'Matcha Tiramisu', stock: 12 },
+      { name: 'Strawberry Cake', stock: 10 },
+      { name: 'Chocolate Lava Cake', stock: 8 },
+      { name: 'Curos Chocolate', stock: 15 },
+      { name: 'Oreo Cheese Cake', stock: 12 },
+      { name: 'Cookie Boom Es Krim Vanilla', stock: 14 },
+      { name: 'Donat Bomboloni', stock: 16 },
+      { name: 'Caramel Custard Pudding', stock: 14 },
+      { name: 'Soufflé Pancake', stock: 10 },
+      { name: 'Cromboloni Croissant', stock: 12 },
+      { name: 'Iced Caramel Latte', stock: 18 },
+      { name: 'Strawberry Jasmine Iced Tea', stock: 18 },
+      { name: 'Hot Chocolate', stock: 18 },
+      { name: 'Iced Matcha Latte', stock: 18 },
+      { name: 'Strawberry Yakult', stock: 18 }
+    ];
+
+    const INITIAL_STOCKS = products.map(product => product.stock);
+    const STOCK_STORAGE_KEY = 'lumieraProductStocks';
+
+    const loginPanel = document.getElementById('loginPanel');
+    const adminPanel = document.getElementById('adminPanel');
+    const stockList = document.getElementById('stockList');
+
+    function loadStockFromStorage() {
+      const stored = localStorage.getItem(STOCK_STORAGE_KEY);
+      if (!stored) return;
+      try {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          products.forEach((product, index) => {
+            if (typeof parsed[index] === 'number') {
+              product.stock = parsed[index];
+            }
+          });
+        }
+      } catch (error) {
+        console.warn('Gagal memuat stok dari penyimpanan:', error);
+      }
+    }
+
+    function saveStockToStorage() {
+      const stocks = products.map(product => product.stock);
+      localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stocks));
+    }
+
+    function renderStockList() {
+      let html = '';
+      products.forEach(product => {
+        html += `<div class="stock-item"><span>${product.name}</span><span>${product.stock}</span></div>`;
+      });
+      stockList.innerHTML = '<h3>Stok Produk Sekarang</h3>' + html;
+    }
+
+    function showPanel() {
+      const loggedIn = sessionStorage.getItem('adminLoggedIn') === 'true';
+      if (loggedIn) {
+        loginPanel.style.display = 'none';
+        adminPanel.style.display = 'block';
+      } else {
+        loginPanel.style.display = 'block';
+        adminPanel.style.display = 'none';
+      }
+    }
+
+    function resetStocks() {
+      products.forEach((product, index) => {
+        product.stock = INITIAL_STOCKS[index];
+      });
+      saveStockToStorage();
+      renderStockList();
+      alert('Stok produk berhasil diisi ulang.');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        showPanel();
+      } else {
+        alert('Username atau password salah.');
+      }
+    });
+
+    document.getElementById('resetStocksButton').addEventListener('click', resetStocks);
+    document.getElementById('logoutButton').addEventListener('click', function() {
+      sessionStorage.removeItem('adminLoggedIn');
+      showPanel();
+    });
+
+    loadStockFromStorage();
+    renderStockList();
+    showPanel();
+  </script>
+</body>
+</html>

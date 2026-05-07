@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login User - LUMIERA SWEET</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Times New Roman', Times, serif, Helvetica, sans-serif;
+      background: #fff9f2;
+      color: #333;
+    }
+    header {
+      background: #FFF3E0;
+      padding: 24px;
+      text-align: center;
+      color: #7B3F00;
+    }
+    .container {
+      max-width: 700px;
+      margin: 28px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.08);
+    }
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-button {
+      flex: 1;
+      padding: 14px 18px;
+      border: 2px solid #DAA520;
+      border-radius: 12px;
+      background: #fff;
+      color: #7B3F00;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab-button.active {
+      background: #DAA520;
+      color: #fff;
+    }
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+    h2 {
+      margin-top: 0;
+      color: #DAA520;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #7B3F00;
+    }
+    input {
+      width: 95%;
+      padding: 12px;
+      border: 2px solid #DAA520;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    .btn {
+      display: inline-block;
+      width: 99%;
+      padding: 14px;
+      background: #7B3F00;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background: #5a2c00;
+    }
+    .note {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .link-row a {
+      color: #7B3F00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .user-panel {
+      padding: 20px;
+      border: 2px solid #DAA520;
+      border-radius: 18px;
+      background: #fff8e3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Login User</h1>
+    <p>Buat akun dan masuk dengan akun Anda sendiri</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-button active" id="tabLogin">Login</button>
+      <button class="tab-button" id="tabRegister">Buat Akun</button>
+    </div>
+
+    <div class="panel active" id="loginPanel">
+      <h2>Masuk</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Masukkan username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password" required />
+        </div>
+        <button class="btn" type="submit">Login</button>
+      </form>
+    </div>
+
+    <div class="panel" id="registerPanel">
+      <h2>Buat Akun Baru</h2>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="registerUsername">Username</label>
+          <input type="text" id="registerUsername" placeholder="Pilih username" required />
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" placeholder="Buat password" required />
+        </div>
+        <div class="form-group">
+          <label for="registerConfirm">Konfirmasi Password</label>
+          <input type="password" id="registerConfirm" placeholder="Ulangi password" required />
+        </div>
+        <button class="btn" type="submit">Daftar</button>
+      </form>
+    </div>
+
+    <div class="panel" id="userPanel">
+      <div class="user-panel">
+        <h2>Halo, <span id="displayUser"></span></h2>
+        <p>Anda sudah masuk dengan akun Anda sendiri.</p>
+        <button class="btn" id="logoutButton">Logout</button>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Catatan:</strong> Silakan buat akun baru jika Anda belum memiliki akun. Setelah mendaftar, Anda bisa langsung masuk dengan akun yang anda telah buat. Pastikan untuk mengingat username dan password Anda.
+    </div>
+
+    <div class="link-row">
+      <a href="index.html">Kembali ke Beranda</a>
+    </div>
+  </div>
+
+  <script>
+    const USER_STORAGE_KEY = 'lumieraUserAccounts';
+    const sessionKey = 'lumieraUserLoggedIn';
+
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginPanel = document.getElementById('loginPanel');
+    const registerPanel = document.getElementById('registerPanel');
+    const userPanel = document.getElementById('userPanel');
+    const displayUser = document.getElementById('displayUser');
+
+    function loadUsers() {
+      const stored = localStorage.getItem(USER_STORAGE_KEY);
+      if (!stored) return [];
+      try {
+        return JSON.parse(stored);
+      } catch (error) {
+        console.warn('Gagal memuat akun:', error);
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+      return sessionStorage.getItem(sessionKey);
+    }
+
+    function setCurrentUser(username) {
+      sessionStorage.setItem(sessionKey, username);
+    }
+
+    function clearCurrentUser() {
+      sessionStorage.removeItem(sessionKey);
+    }
+
+    function showPanel(panel) {
+      loginPanel.classList.remove('active');
+      registerPanel.classList.remove('active');
+      userPanel.classList.remove('active');
+      tabLogin.classList.remove('active');
+      tabRegister.classList.remove('active');
+
+      if (panel === 'login') {
+        loginPanel.classList.add('active');
+        tabLogin.classList.add('active');
+      } else if (panel === 'register') {
+        registerPanel.classList.add('active');
+        tabRegister.classList.add('active');
+      } else if (panel === 'user') {
+        userPanel.classList.add('active');
+        displayUser.textContent = getCurrentUser();
+      }
+    }
+
+    function registerUser(event) {
+      event.preventDefault();
+      const username = document.getElementById('registerUsername').value.trim();
+      const password = document.getElementById('registerPassword').value;
+      const confirm = document.getElementById('registerConfirm').value;
+
+      if (username.length < 3) {
+        alert('Username harus minimal 3 karakter.');
+        return;
+      }
+      if (password.length < 6) {
+        alert('Password harus minimal 6 karakter.');
+        return;
+      }
+      if (password !== confirm) {
+        alert('Password dan konfirmasi tidak cocok.');
+        return;
+      }
+
+      const users = loadUsers();
+      if (users.some(user => user.username.toLowerCase() === username.toLowerCase())) {
+        alert('Username sudah digunakan. Silakan pilih yang lain.');
+        return;
+      }
+
+      users.push({ username, password });
+      saveUsers(users);
+      alert('Akun berhasil dibuat. Silakan login.');
+      document.getElementById('registerForm').reset();
+      showPanel('login');
+    }
+
+    function loginUser(event) {
+      event.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const users = loadUsers();
+      const matched = users.find(user => user.username.toLowerCase() === username.toLowerCase() && user.password === password);
+
+      if (!matched) {
+        alert('Username atau password salah.');
+        return;
+      }
+
+      setCurrentUser(matched.username);
+      showPanel('user');
+      document.getElementById('loginForm').reset();
+    }
+
+    function logout() {
+      clearCurrentUser();
+      showPanel('login');
+    }
+
+    tabLogin.addEventListener('click', () => showPanel('login'));
+    tabRegister.addEventListener('click', () => showPanel('register'));
+    document.getElementById('registerForm').addEventListener('submit', registerUser);
+    document.getElementById('loginForm').addEventListener('submit', loginUser);
+    document.getElementById('logoutButton').addEventListener('click', logout);
+
+    const currentUser = getCurrentUser();
+    if (currentUser) {
+      showPanel('user');
+    } else {
+      showPanel('login');
+    }
+  </script>
+</body>
+</html>
